@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{base_url}}/portfolio/1"
+method: GET
+headers:
+  Idempotency-Key: reward-demo-001
+  Content-Type: application/json
+order: 1217

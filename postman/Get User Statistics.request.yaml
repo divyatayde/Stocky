@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{base_url}}/stats/1"
+method: GET
+headers:
+  Idempotency-Key: reward-demo-001
+  Content-Type: application/json
+order: 2000
