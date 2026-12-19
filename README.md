@@ -57,6 +57,11 @@ The application also uses a double-entry ledger to track stock transactions and 
 - Missing or stale stock prices.
 - Database transaction failures and rollback.
 - Decimal precision and rounding.
+## Edge Case Handling and Scalability
+
+Duplicate rewards are prevented by storing a unique idempotency key for each reward. Reward creation, holdings updates and ledger entries are performed within a single database transaction to ensure rollback if any operation fails. The Decimal library is used to avoid floating point errors. Missing or stale prices are handled by rejecting new rewards and using the last available price with a stale indicator for existing portfolios when a price exists.
+
+To improve performance, indexes are created on frequently queried columns, and database connections are reused through connection pooling. Total stock quantities are maintained in a separate holdings table to avoid repeated calculations. A background goroutine updates stock prices every hour without blocking API requests. Caching, pagination, daily snapshots and corporate action processing can be introduced in the future.
 
 ## Setup and Execution
 
